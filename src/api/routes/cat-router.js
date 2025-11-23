@@ -1,22 +1,11 @@
-import express from "express";
-import multer from "multer";
-import { getCat, getCatById, postCat, putCat, deleteCat } from "../controllers/cat-controller.js";
-import { createThumbnail } from "../../middlewares.js";
+const express = require('express');
+const catController = require('../controllers/cat-controller');
+const router = express.Router();
 
-const catRouter = express.Router();
-const upload = multer({ dest: "uploads/" });
+router.get('/', catController.getAllCats);
+router.get('/:id', catController.getCatById);
+router.post('/', catController.createCat);
+router.put('/:id', catController.updateCat);
+router.delete('/:id', catController.deleteCat);
 
-catRouter.route("/")
-  .get(getCat)
-  .post(
-    upload.single("file"),
-    createThumbnail,
-    postCat
-  );
-
-catRouter.route("/:id")
-  .get(getCatById)
-  .put(putCat)
-  .delete(deleteCat);
-
-export default catRouter;
+module.exports = router;

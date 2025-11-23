@@ -1,38 +1,30 @@
-const catItems = [
-  {
-    cat_id: 9592,
-    cat_name: "Leo",
-    weight: 11,
-    owner: 3609,
-    filename: "f3dbafakjsdfhg4",
-    birthdate: "2021-10-12"
-  },
-  {
-    cat_id: 9590,
-    cat_name: "Sophiya",
-    weight: 8,
-    owner: 3602,
-    filename: "f3dasdfkjsdfhgasdf",
-    birthdate: "2021-10-12"
-  }
+let cats = [
+  { id: 1, name: 'Milo' },
+  { id: 2, name: 'Oscar' }
 ];
 
-const listAllCats = () => catItems;
+function getAllCats() {
+  return cats;
+}
+function getCatById(id) {
+  return cats.find(c => c.id === id);
+}
+function addCat(cat) {
+  cat.id = cats.length ? cats[cats.length - 1].id + 1 : 1;
+  cats.push(cat);
+  return cat;
+}
+function updateCat(id, data) {
+  const cat = getCatById(id);
+  if (!cat) return null;
+  cat.name = data.name || cat.name;
+  return cat;
+}
+function deleteCat(id) {
+  const idx = cats.findIndex(c => c.id === id);
+  if (idx === -1) return false;
+  cats.splice(idx, 1);
+  return true;
+}
 
-const findCatById = (id) => catItems.find(item => item.cat_id === id);
-
-const addCat = (cat) => {
-  const { cat_name, weight, owner, filename, birthdate } = cat;
-  const newId = (catItems[0]?.cat_id || 9592) + 1;
-  catItems.unshift({
-    cat_id: newId,
-    cat_name,
-    weight: Number(weight),
-    owner: Number(owner),
-    filename,
-    birthdate
-  });
-  return { cat_id: newId };
-};
-
-export { listAllCats, findCatById, addCat };
+module.exports = { getAllCats, getCatById, addCat, updateCat, deleteCat };

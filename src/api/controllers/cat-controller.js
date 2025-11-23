@@ -1,37 +1,33 @@
-import { addCat, findCatById, listAllCats } from "../models/cat-model.js";
+const catModel = require('../models/cat-model');
 
-const getCat = (req, res) => {
-  res.json(listAllCats());
+exports.getAllCats = (req, res) => {
+  res.json(catModel.getAllCats());
 };
 
-const getCatById = (req, res) => {
-  const cat = findCatById(Number(req.params.id));
-  if (cat) {
-    res.json(cat);
-  } else {
-    res.sendStatus(404);
-  }
+exports.getCatById = (req, res) => {
+  const id = Number(req.params.id);
+  const cat = catModel.getCatById(id);
+  if (!cat) return res.status(404).json({ error: 'Cat Not Found' });
+  res.json(cat);
 };
 
-const postCat = (req, res) => {
-  console.log("Form data:", req.body);
-  if (req.file) {
-    console.log("File data:", req.file);
-  }
-  const result = addCat({ ...req.body, filename: req.file?.filename });
-  if (result.cat_id) {
-    res.status(201).json({ message: "New cat added.", result });
-  } else {
-    res.sendStatus(400);
-  }
+exports.createCat = (req, res) => {
+  const { name } = req.body;
+  if (!name) return res.status(400).json({ error: 'Name Required' });
+  const newCat = catModel.addCat({ name });
+  res.status(201).json(newCat);
 };
 
-const putCat = (req, res) => {
-  res.json({ message: 'Cat item updated.' });
+exports.updateCat = (req, res) => {
+  const id = Number(req.params.id);
+  const updated = catModel.updateCat(id, req.body);
+  if (!updated) return res.status(404).json({ error: 'Cat Not Found' });
+  res.json(updated);
 };
 
-const deleteCat = (req, res) => {
-  res.json({ message: 'Cat item deleted.' });
+exports.deleteCat = (req, res) => {
+  const id = Number(req.params.id);
+  const deleted = catModel.deleteCat(id);
+  if (!deleted) return res.status(404).json({ error: 'Cat Not Found' });
+  res.json({ message: 'Cat Deleted' });
 };
-
-export { getCat, getCatById, postCat, putCat, deleteCat };

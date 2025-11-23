@@ -1,10 +1,8 @@
-import express from "express";
-import catRouter from "./routes/cat-router.js";
-import userRouter from "./routes/user-router.js";
+const app = require('./app');
 
-const router = express.Router();
+const hostname = "127.0.0.1";
+const port = 3000;
 
-router.use("/cat", catRouter);
-router.use("/user", userRouter);
-
-export default router;
+app.listen(port, hostname, () => {
+    console.log(`Server running at http://${hostname}:${port}/`);
+});

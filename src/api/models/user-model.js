@@ -1,30 +1,31 @@
-const userItems = [
-  {
-    user_id: 2523566,
-    name: 'Sudan Shahi',
-    username: 'sudnas',
-    email: 'Sudan.Shahimetropolia.fi',
-    role: 'user',
-    password: 'Sudan123'
-  }
+let users = [
+  { id: 1, name: 'Alice', email: 'alice@email.com' },
+  { id: 2, name: 'Bob', email: 'bob@email.com' }
 ];
 
-const listAllUsers = () => userItems;
+function getAllUsers() {
+  return users;
+}
+function getUserById(id) {
+  return users.find(u => u.id === id);
+}
+function addUser(user) {
+  user.id = users.length ? (users[users.length - 1].id + 1) : 1;
+  users.push(user);
+  return user;
+}
+function updateUser(id, data) {
+  const user = getUserById(id);
+  if (!user) return null;
+  user.name = data.name || user.name;
+  user.email = data.email || user.email;
+  return user;
+}
+function deleteUser(id) {
+  const idx = users.findIndex(u => u.id === id);
+  if (idx === -1) return false;
+  users.splice(idx, 1);
+  return true;
+}
 
-const findUserById = (id) => userItems.find(item => item.user_id === id);
-
-const addUser = (user) => {
-  const { name, username, email, role, password } = user;
-  const newId = (userItems[0]?.user_id || 3609) + 1;
-  userItems.unshift({
-    user_id: newId,
-    name,
-    username,
-    email,
-    role,
-    password
-  });
-  return { user_id: newId };
-};
-
-export { listAllUsers, findUserById, addUser };
+module.exports = { getAllUsers, getUserById, addUser, updateUser, deleteUser };

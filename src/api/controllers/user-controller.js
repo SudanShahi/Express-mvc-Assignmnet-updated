@@ -1,33 +1,33 @@
-import { addUser, findUserById, listAllUsers } from "../models/user-model.js";
+const userModel = require('../models/user-model');
 
-const getUser = (req, res) => {
-  res.json(listAllUsers());
+exports.getAllUsers = (req, res) => {
+  res.json(userModel.getAllUsers());
 };
 
-const getUserById = (req, res) => {
-  const user = findUserById(Number(req.params.id));
-  if (user) {
-    res.json(user);
-  } else {
-    res.sendStatus(404);
-  }
+exports.getUserById = (req, res) => {
+  const id = Number(req.params.id);
+  const user = userModel.getUserById(id);
+  if (!user) return res.status(404).json({ error: 'User Not Found' });
+  res.json(user);
 };
 
-const postUser = (req, res) => {
-  const result = addUser(req.body);
-  if (result.user_id) {
-    res.status(201).json({ message: "New user added.", result });
-  } else {
-    res.sendStatus(400);
-  }
+exports.createUser = (req, res) => {
+  const { name, email } = req.body;
+  if (!name || !email) return res.status(400).json({ error: 'Name and Email Required' });
+  const newUser = userModel.addUser({ name, email });
+  res.status(201).json(newUser);
 };
 
-const putUser = (req, res) => {
-  res.json({ message: 'User item updated.' });
+exports.updateUser = (req, res) => {
+  const id = Number(req.params.id);
+  const updated = userModel.updateUser(id, req.body);
+  if (!updated) return res.status(404).json({ error: 'User Not Found' });
+  res.json(updated);
 };
 
-const deleteUser = (req, res) => {
-  res.json({ message: 'User item deleted.' });
+exports.deleteUser = (req, res) => {
+  const id = Number(req.params.id);
+  const deleted = userModel.deleteUser(id);
+  if (!deleted) return res.status(404).json({ error: 'User Not Found' });
+  res.json({ message: 'User Deleted' });
 };
-
-export { getUser, getUserById, postUser, putUser, deleteUser };
